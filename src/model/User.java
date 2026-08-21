@@ -17,6 +17,19 @@ public class User
 	public String getEmail () {
 		return email;
 	}
+	   public void setName(String name) {
+        if (name == null || name.isBlank()) {
+            throw new InvalidUserException("Invalid name");
+        }
+        this.name = name;
+    }
+
+    public void setEmail(String email) {
+        if (email == null || email.isBlank()) {
+            throw new InvalidUserException("Invalid email");
+        }
+        this.email = email;
+    }
 	
 	public User (int id,String name , String email){
 		if (id <= 0) {
@@ -28,7 +41,7 @@ public class User
 		if(name == null || name.isBlank()) {
 			throw new InvalidUserException("Invalid name");
 		}
-	         this.name = name ;
+	         this.name = name ; 
 		
 		if(email == null || email.isBlank()){
 			throw new InvalidUserException("Invalid email");
