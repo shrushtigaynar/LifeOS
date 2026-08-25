@@ -1,17 +1,23 @@
 package service;
+import model.Priority;
 import model.Task;
+import model.TaskStatus;
+import model.Priority;
+import model.TaskStatus;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Iterator ;
 public class TaskService
 {      
 	private List<Task> taskList = new ArrayList<>();
-
-	public Task createTask(int taskId, int userId, String title , String description){
-		Task task = new Task(taskId,userId, title, description);
-		taskList.add(task);
-		return task;
-	}
+public Task createTask(int taskId, int userId, String title, String description,
+                       Priority priority, TaskStatus status)
+{
+    Task task = new Task(taskId, userId, title, description, priority, status);
+    taskList.add(task);
+    return task;
+}
 	
 	public Task findTaskById (int taskId){
 		
@@ -23,6 +29,21 @@ public class TaskService
 		}
 			return null ;
 	}
+
+	public List<Task> findTasksByUserId(int userId)
+{
+    List<Task> userTasks = new ArrayList<>();
+
+    for(Task task : taskList)
+    {
+        if(task.getUserId() == userId)
+        {
+            userTasks.add(task);
+        }
+    }
+
+    return userTasks;
+}
 	
 	public Task updateTask(int taskId, String title , String description) {
 		

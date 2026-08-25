@@ -1,7 +1,11 @@
+import java.util.List;
 import model.User;
 import service.UserService;
 import model.Task;
 import service.TaskService;
+import model.Priority;
+import model.TaskStatus;
+
 class Main
 {
 	public static void main(String [] args) {
@@ -30,11 +34,14 @@ class Main
 
 	TaskService taskService = new TaskService(); 
 		
-		Task task1= taskService.createTask(1,21,"update","update files");
-	    Task task2 = taskService.createTask(2,"save","save updated files");
+		Task task1= taskService.createTask(1,21,"update","update files",Priority.HIGH,TaskStatus.TODO);
+	    Task task2 = taskService.createTask(2,21,"save","save updated files",Priority.MEDIUM,TaskStatus.IN_PROGRESS);
 		
 		Task foundTask  = taskService.findTaskById(1);
 		System.out.println("Found task: "+foundTask.getTitle());
+
+		System.out.println("Priority: " + foundTask.getPriority());
+        System.out.println("Status: " + foundTask.getStatus());
 		
 		Task updateTheTask = taskService.updateTask(2,"Recheck","Revisit all the saved files");
 		
@@ -47,7 +54,20 @@ class Main
 	
 	Task deletedTask = taskService.findTaskById(2);
     System.out.println("After Delete: " + deletedTask);
-	}
+	
+    List<Task> sonaliTasks = taskService.findTasksByUserId(21);
+
+System.out.println("Tasks of Sonali:");
+
+for(Task task : sonaliTasks)
+{
+    System.out.println(
+        task.getTaskId() + " - " + task.getTitle()
+    );
+}
+
+
+}
 }
 	
 	

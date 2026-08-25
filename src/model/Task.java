@@ -6,6 +6,9 @@ public class Task
 	private int userId;
 	private String title;
 	private String description;
+	private Priority priority;
+	private TaskStatus status;
+
 	
 	public int getTaskId(){
 		return taskId;
@@ -22,6 +25,16 @@ public class Task
 	public String getDescription(){
 		return description;
 	}
+
+	public Priority getPriority() {
+		return priority ;
+	}
+
+	public TaskStatus getStatus() {
+		return status;
+	}
+
+
 	public void setTaskId (int taskId){
 		if(taskId <= 0){
 			throw new InvalidUserException("Invalid Id");
@@ -31,7 +44,7 @@ public class Task
 
 	public void setUserId(int UserId){
 		if(userId <= 0){
-			throw new InvalidUserEXception("Invalid user Id");
+			throw new InvalidUserException("Invalid user Id");
 		}
 		this.userId = userId;
 	}
@@ -51,8 +64,22 @@ public class Task
 		}
 		this.description = description ;
 	}
+
+	public void setPriority(Priority priority){
+		if(priority == null){
+			throw new InvalidUserException("Invalid priority");
+		}
+		this.priority = priority;
+	}
+
+	public void setStatus(TaskStatus status){
+		if(status == null){
+			throw new InvalidUserException("Invalid status");
+		}
+		this.status = status;
+	}
 	
-	public Task(int taskId, int userId, String title, String description){
+	public Task(int taskId, int userId, String title, String description, Priority priority, TaskStatus status){
 		if(taskId <= 0){
 			throw new InvalidUserException("Invalid Id");
 		}
@@ -73,5 +100,15 @@ public class Task
 			throw new InvalidUserException("Invalid description");
 		}
 		this.description = description ;
+
+		if(priority == null){
+			throw new InvalidUserException("Invalid priority");
+		}
+		this.priority = priority;
+
+		if(status == null){
+			throw new InvalidUserException("Invalid status");
+		}
+		this.status = status;
 	}
 }
