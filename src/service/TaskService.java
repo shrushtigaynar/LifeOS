@@ -6,8 +6,9 @@ import java.util.Iterator ;
 public class TaskService
 {      
 	private List<Task> taskList = new ArrayList<>();
-	public Task createTask(int taskId, String title , String description){
-		Task task = new Task(taskId,title, description);
+
+	public Task createTask(int taskId, int userId, String title , String description){
+		Task task = new Task(taskId,userId, title, description);
 		taskList.add(task);
 		return task;
 	}

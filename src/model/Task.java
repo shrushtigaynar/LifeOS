@@ -3,6 +3,7 @@ import exception.InvalidUserException;
 public class Task
 {
 	private int taskId;
+	private int userId;
 	private String title;
 	private String description;
 	
@@ -10,6 +11,10 @@ public class Task
 		return taskId;
 	}
 	
+	public int getUserId(){
+		return userId;
+	}
+
 	public String getTitle(){
 		return title ;
 	}
@@ -22,6 +27,13 @@ public class Task
 			throw new InvalidUserException("Invalid Id");
 		}
 		this.taskId = taskId ;
+	}
+
+	public void setUserId(int UserId){
+		if(userId <= 0){
+			throw new InvalidUserEXception("Invalid user Id");
+		}
+		this.userId = userId;
 	}
 	
 	public void setTitle(String title){
@@ -40,11 +52,16 @@ public class Task
 		this.description = description ;
 	}
 	
-	public Task(int taskId, String title, String description){
+	public Task(int taskId, int userId, String title, String description){
 		if(taskId <= 0){
 			throw new InvalidUserException("Invalid Id");
 		}
 			this.taskId = taskId ;
+
+		if(userId <= 0){
+			throw new InvalidUserException("Invalid userId");
+		}
+		this.userId = userId;
 			
 		if(title == null || title.isBlank()) {
 			throw new InvalidUserException("Invalid title");
