@@ -1,7 +1,5 @@
 package service;
-import model.Priority;
 import model.Task;
-import model.TaskStatus;
 import model.Priority;
 import model.TaskStatus;
 
@@ -58,6 +56,16 @@ public Task createTask(int taskId, int userId, String title, String description,
 		
 		
 		return null;
+	}
+
+	public Task updateTaskStatus(int taskId, TaskStatus status){
+		for(Task task : taskList){
+			if(task.getTaskId() == taskId){
+				task.setStatus(status);
+				return task;
+			}
+		}
+		return null ;
 	}
 	
 	public boolean deleteTask(int taskId) {

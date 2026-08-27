@@ -42,6 +42,9 @@ class Main
 
 		System.out.println("Priority: " + foundTask.getPriority());
         System.out.println("Status: " + foundTask.getStatus());
+
+		Task statusUpdatedTask = taskService.updateTaskStatus(1, TaskStatus.IN_PROGRESS);
+		System.out.println("New Status: "+statusUpdatedTask.getStatus());
 		
 		Task updateTheTask = taskService.updateTask(2,"Recheck","Revisit all the saved files");
 		
@@ -65,6 +68,7 @@ for(Task task : sonaliTasks)
         task.getTaskId() + " - " + task.getTitle()
     );
 }
+
 
 
 }

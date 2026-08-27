@@ -42,7 +42,7 @@ public class Task
 		this.taskId = taskId ;
 	}
 
-	public void setUserId(int UserId){
+	public void setUserId(int userId){
 		if(userId <= 0){
 			throw new InvalidUserException("Invalid user Id");
 		}
