@@ -1,6 +1,6 @@
 package model;
 import exception.InvalidUserException;
-public class User 
+public class User implements java.io.Serializable
 {
 	 private int id ;
 	 private String name ;

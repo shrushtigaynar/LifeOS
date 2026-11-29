@@ -1,6 +1,6 @@
 package model;
 import exception.InvalidUserException;
-public class Task
+public class Task implements java.io.Serializable
 {
 	private int taskId;
 	private int userId;
